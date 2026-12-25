@@ -1,0 +1,13 @@
+#!name=LTX Cookie 捕获
+#!desc=Safari 打开 LTX 原站过验证后，自动捕获请求头 Cookie 并通知，面板可查看复制。需开启 MitM 并信任证书。
+#!author=菲宝
+
+[Script]
+LTX-CK捕获 = type=http-request, pattern=^https://ltxlib\.dpdns\.org/, script-path=https://raw.githubusercontent.com/zkyary/LTX/refs/heads/main/ltx-ck.js, requires-body=false
+LTX-CK面板 = type=generic, timeout=5, script-path=https://raw.githubusercontent.com/zkyary/LTX/refs/heads/main/ltx-ck.js
+
+[Panel]
+LTX-CK面板 = script-name=LTX-CK面板, update-interval=0
+
+[MITM]
+hostname = %APPEND% ltxlib.dpdns.org
