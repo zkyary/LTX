@@ -1,13 +1,15 @@
-#!name=LTX Cookie 捕获
-#!desc=Safari 打开 LTX 原站过验证后，自动捕获请求头 Cookie 并通知，面板可查看复制。需开启 MitM 并信任证书。
+#!name=LTX Cookie 自动同步
+#!desc=Safari 打开 LTX 原站过验证后，自动捕获 Cookie 同步到自己的 Worker，Rex 无需粘贴。需开启 MitM 并信任证书，参数填 Worker 地址与 ACCESS_TOKEN。
 #!author=菲宝
+#!arguments=worker:https://你的worker地址,token:你的ACCESS_TOKEN
+#!arguments-desc=worker 填 Worker 地址（如 https://xxx.workers.dev），token 填 Worker 的 ACCESS_TOKEN。
 
 [Script]
-LTX-CK捕获 = type=http-request, pattern=^https://ltxlib\.dpdns\.org/, script-path=https://raw.githubusercontent.com/zkyary/LTX/refs/heads/main/ltx-ck.js, requires-body=false
-LTX-CK面板 = type=generic, timeout=5, script-path=https://raw.githubusercontent.com/zkyary/LTX/refs/heads/main/ltx-ck.js
+LTX-CK同步 = type=http-request, pattern=^https://ltxlib\.dpdns\.org/, script-path=https://raw.githubusercontent.com/zkyary/LTX/refs/heads/main/ltx-ck.js, requires-body=false, argument=worker={{{worker}}}&token={{{token}}}
+#LTX-CK面板 = type=generic, timeout=5, script-path=https://raw.githubusercontent.com/zkyary/LTX/refs/heads/main/ltx-ck.js
 
 [Panel]
-LTX-CK面板 = script-name=LTX-CK面板, update-interval=0
+#LTX-CK面板 = script-name=LTX-CK面板, update-interval=0
 
 [MITM]
 hostname = %APPEND% ltxlib.dpdns.org
